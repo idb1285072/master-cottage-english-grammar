@@ -42,12 +42,12 @@
 
 ## Phase 3 — Core Services, Reactive State & Router
 
-- [ ] Implement `src/lib/utils/storage.ts`, `debounce.ts`, `cn.ts`, and `answer-matcher.ts` (normalizes case/punctuation/multiple accepted answers like `will you? / won't you?`)
-- [ ] Implement `src/lib/state/preferences.svelte.ts` (light/dark theme, study/practice mode)
-- [ ] Implement `src/lib/state/progress.svelte.ts` (mastered rules, completed exercises, bookmarked board questions, accuracy stats in `localStorage`)
-- [ ] Implement `src/lib/services/tag-lesson.service.ts` (lazy-loads `tag-questions.json` + resolves linked Board Question examples dynamically)
-- [ ] Implement `src/lib/services/board-bank.service.ts` (lazy-loads SSC Board Questions, dynamically groups by `(year, board)` set OR flat items, filters by Board, Year, Rule/Trap, Search)
-- [ ] Implement `src/lib/router/router.svelte.ts` & `routes.ts` (hash SPA routing: `#/`, `#/rules`, `#/exercises`, `#/board-bank`, `#/bookmarks`)
+- [x] Implement `src/lib/utils/storage.ts`, `debounce.ts`, `cn.ts`, and `answer-matcher.ts` (normalizes case/punctuation/multiple accepted answers like `will you? / won't you?`)
+- [x] Implement `src/lib/state/preferences.svelte.ts` (light/dark theme, study/practice mode)
+- [x] Implement `src/lib/state/progress.svelte.ts` (mastered rules, completed exercises, bookmarked board questions, accuracy stats in `localStorage`)
+- [x] Implement `src/lib/services/tag-lesson.service.ts` (lazy-loads `tag-questions.json` + resolves linked Board Question examples dynamically)
+- [x] Implement `src/lib/services/board-bank.service.ts` (lazy-loads SSC Board Questions, dynamically groups by `(year, board)` set OR flat items, filters by Board, Year, Rule/Trap, Search)
+- [x] Implement `src/lib/router/router.svelte.ts` & `routes.ts` (hash SPA routing: `#/`, `#/rules`, `#/exercises`, `#/board-bank`, `#/bookmarks`)
 
 ---
 
@@ -92,3 +92,4 @@
 - **2026-12-20:** Created full specification suite (`docs/01`–`06`), updated stack to latest versions + strict no-`any` TypeScript rule, redesigned Tag Questions JSON schema for Rules + Board Examples + Exercises + Dynamic Board Bank, and created `docs/TASK-AND-PROGRESS.md`.
 - **2026-12-20 (Phase 1 Done):** Scaffolded Vite 8.4.4 + Svelte 5.61.1 + TypeScript 7.1.2 + Tailwind CSS 4.3.5 + `@lucide/svelte`; configured `tsconfig.json` (strict + `@sveltejs/ts-content-mapper`), `.oxlintrc.json` (`typescript/no-explicit-any: "error"`), Prettier, `vite.config.ts` (`manualChunks` + path aliases), and `src/app.css` design tokens. Verified `svelte-check`, `oxlint`, and `vite build` all pass with 0 errors.
 - **2026-12-20 (Phase 2 Done):** Created strict types (`common.types.ts`, `tag-question.types.ts`), `src/data/lessons/tag-questions.json` (Rules 1–7, Traps 1–3, linked Board Examples, 19 targeted Exercises), `src/data/board-questions/ssc/tag-questions.json` (723 SSC Board Questions 2007–2026 tagged with `ruleIds`), and `scripts/validate-data.ts`. Verified `validate:data` and `oxlint` pass with 0 errors.
+- **2026-12-20 (Phase 3 Done):** Implemented utilities (`storage.ts`, `debounce.ts`, `cn.ts`, `answer-matcher.ts`), Svelte 5 Runes state (`preferences.svelte.ts`, `progress.svelte.ts`), lazy-loading services (`tag-lesson.service.ts`, `board-bank.service.ts`), and hash SPA router (`routes.ts`, `router.svelte.ts`). Verified `oxlint`, `validate:data`, `svelte-check`, and `vite build` all pass with 0 errors.
