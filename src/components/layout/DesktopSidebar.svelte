@@ -1,17 +1,9 @@
 <script lang="ts">
   import { Bookmark, BookOpen, BookOpenCheck, GraduationCap, Home, Library } from '@lucide/svelte';
-  import { APP_ROUTES, type RouteId } from '@lib/router/routes';
+  import { APP_ROUTES } from '@lib/router/routes';
   import { router } from '@lib/router/router.svelte';
   import { progress } from '@lib/state/progress.svelte';
   import { cn } from '@lib/utils/cn';
-
-  const iconMap: Record<RouteId, typeof Home> = {
-    home: Home,
-    rules: BookOpen,
-    exercises: GraduationCap,
-    'board-bank': Library,
-    bookmarks: Bookmark,
-  };
 </script>
 
 <aside
@@ -32,23 +24,31 @@
 
   <nav class="flex-1 space-y-1 p-3">
     {#each APP_ROUTES as route (route.id)}
-      {@const Icon = iconMap[route.id]}
-      {@const isActive = router.routeId === route.id}
       <a
         href={`#${route.path}`}
-        aria-current={isActive ? 'page' : undefined}
+        aria-current={router.routeId === route.id ? 'page' : undefined}
         onclick={(e) => {
           e.preventDefault();
           router.navigate(route.path);
         }}
         class={cn(
           'flex min-h-11 items-center gap-3 rounded-[var(--mc-radius-md)] px-3 py-2 text-sm font-semibold no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mc-accent-primary)]',
-          isActive
+          router.routeId === route.id
             ? 'bg-[var(--mc-accent-soft)] text-[var(--mc-accent-primary)]'
             : 'text-[var(--mc-text-secondary)] hover:bg-[var(--mc-surface-elevated)] hover:text-[var(--mc-text-primary)]',
         )}
       >
-        <Icon class="h-4 w-4 shrink-0" />
+        {#if route.id === 'home'}
+          <Home class="h-4 w-4 shrink-0" />
+        {:else if route.id === 'rules'}
+          <BookOpen class="h-4 w-4 shrink-0" />
+        {:else if route.id === 'exercises'}
+          <GraduationCap class="h-4 w-4 shrink-0" />
+        {:else if route.id === 'board-bank'}
+          <Library class="h-4 w-4 shrink-0" />
+        {:else}
+          <Bookmark class="h-4 w-4 shrink-0" />
+        {/if}
         <span>{route.label}</span>
       </a>
     {/each}

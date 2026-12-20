@@ -61,18 +61,18 @@
 
 ## Phase 5 — Interactive Tag Questions Feature Pages
 
-- [ ] **Home (`HomePage.svelte`):** Quick progress overview (Rules Mastered, Board Questions Practiced, Accuracy), quick jump to Rules, Exercises, and Board Bank
-- [ ] **Rules & Examples (`RulesPage.svelte`):**
-  - [ ] Interactive Rule 1–7 & Trap 1–3 cards with formula chips, short-form tables, and Bangla notes
-  - [ ] Dynamic **"Examples from Board Questions"** section on every Rule/Trap (shows Year + Board badge + statement + revealed tag)
-  - [ ] Quick "Practice This Rule" CTA
-- [ ] **Exercises (`ExercisesPage.svelte`):**
-  - [ ] Filter by specific Rule/Trap or Mixed Challenge
-  - [ ] Interactive input + instant feedback (`✓` / `✗` + rule explanation) + score summary
-- [ ] **Board Questions Bank (`BoardBankPage.svelte`):**
-  - [ ] Dynamic Filter Bar: Year (`2007–2026`), Board (`Dhaka`, `Rajshahi`, `Chattogram`, `Cumilla`, `Sylhet`, `Barishal`, `Dinajpur`, `Jashore`, `Mymensingh`, `All Board`), Rule/Trap filter, View Mode (`Board Set (a–e/g)` vs `Individual Items`), Study vs Practice Mode, debounced search
-  - [ ] Interactive solving with instant grading for multiple accepted answers (`answers[]`), bookmark toggle, and "See Rule" link
-- [ ] **Bookmarks (`BookmarksPage.svelte`):** Saved board questions & rules for quick exam revision
+- [x] **Home (`HomePage.svelte`):** Quick progress overview (Rules Mastered, Board Questions Practiced, Accuracy), quick jump to Rules, Exercises, and Board Bank
+- [x] **Rules & Examples (`RulesPage.svelte`):**
+  - [x] Interactive Rule 1–7 & Trap 1–3 cards with formula chips, short-form tables, and Bangla notes
+  - [x] Dynamic **"Examples from Board Questions"** section on every Rule/Trap (shows Year + Board badge + statement + revealed tag)
+  - [x] Quick "Practice This Rule" CTA
+- [x] **Exercises (`ExercisesPage.svelte`):**
+  - [x] Filter by specific Rule/Trap or Mixed Challenge
+  - [x] Interactive input + instant feedback (`✓` / `✗` + rule explanation) + score summary
+- [x] **Board Questions Bank (`BoardBankPage.svelte`):**
+  - [x] Dynamic Filter Bar: Year (`2007–2026`), Board (`Dhaka`, `Rajshahi`, `Chattogram`, `Cumilla`, `Sylhet`, `Barishal`, `Dinajpur`, `Jashore`, `Mymensingh`, `All Board`), Rule/Trap filter, View Mode (`Board Set (a–e/g)` vs `Individual Items`), Study vs Practice Mode, debounced search
+  - [x] Interactive solving with instant grading for multiple accepted answers (`answers[]`), bookmark toggle, and "See Rule" link
+- [x] **Bookmarks (`BookmarksPage.svelte`):** Saved board questions & rules for quick exam revision
 
 ---
 
@@ -94,3 +94,4 @@
 - **2026-12-20 (Phase 2 Done):** Created strict types (`common.types.ts`, `tag-question.types.ts`), `src/data/lessons/tag-questions.json` (Rules 1–7, Traps 1–3, linked Board Examples, 19 targeted Exercises), `src/data/board-questions/ssc/tag-questions.json` (723 SSC Board Questions 2007–2026 tagged with `ruleIds`), and `scripts/validate-data.ts`. Verified `validate:data` and `oxlint` pass with 0 errors.
 - **2026-12-20 (Phase 3 Done):** Implemented utilities (`storage.ts`, `debounce.ts`, `cn.ts`, `answer-matcher.ts`), Svelte 5 Runes state (`preferences.svelte.ts`, `progress.svelte.ts`), lazy-loading services (`tag-lesson.service.ts`, `board-bank.service.ts`), and hash SPA router (`routes.ts`, `router.svelte.ts`). Verified `oxlint`, `validate:data`, `svelte-check`, and `vite build` all pass with 0 errors.
 - **2026-12-20 (Phase 4 Done):** Built all 8 UI primitives (`src/components/ui/*`), 4 responsive layout components (`AppHeader`, `MobileBottomNav`, `DesktopSidebar`, `PageContainer`), and wired `src/App.svelte` with hash navigation and light/dark theme switching. Verified `oxlint`, `validate:data`, `svelte-check`, and `vite build` all pass with 0 errors.
+- **2026-12-20 (Phase 5 Done):** Implemented all 5 lazy-loaded feature pages (`HomePage`, `RulesPage`, `ExercisesPage`, `BoardBankPage`, `BookmarksPage`) with dynamic Board Examples, Study/Practice modes, Board Set vs Individual views, and local progress/bookmarks. Verified `oxlint`, `validate:data`, `svelte-check` (0 warnings), and `vite build` all pass cleanly.

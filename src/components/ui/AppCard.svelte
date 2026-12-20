@@ -5,12 +5,13 @@
   type CardPadding = 'sm' | 'md' | 'lg';
 
   interface Props {
+    id?: string;
     padding?: CardPadding;
     class?: string;
     children: Snippet;
   }
 
-  let { padding = 'md', class: className = '', children }: Props = $props();
+  let { id, padding = 'md', class: className = '', children }: Props = $props();
 
   const paddingClasses: Record<CardPadding, string> = {
     sm: 'p-3.5',
@@ -20,6 +21,7 @@
 </script>
 
 <div
+  {id}
   class={cn(
     'rounded-[var(--mc-radius-lg)] border border-[var(--mc-border-subtle)] bg-[var(--mc-surface-card)] shadow-[var(--mc-shadow-card)]',
     paddingClasses[padding],
