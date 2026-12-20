@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "slug": "tag-questions",
+  "title": "Tag Questions",
+  "subtitle": "Complete SSC Rules (1–7), Exam Traps (1–3), Board Examples & Practice",
+  "rules": [
+    {
+      "id": "rule-1",
+      "kind": "rule",
+      "number": 1,
+      "title": "Core Formula: Auxiliary + Yes ↔ No + Subject → Pronoun",
+      "summary": "Every tag question follows 3 steps: (1) Pick the auxiliary verb, (2) Flip positive ↔ negative, (3) Convert the subject to its pronoun.",
+      "formula": "Auxiliary (n't if positive) + Pronoun?",
+      "highlights": [
+        "Auxiliaries: am/is/are, was/were, have/has/had, do/does/did",
+        "Modals & Semi-modals: can/could, shall/should, will/would, may/might, must, need, dare, used to, ought to, have to, had better, would rather",
+        "Short Forms: am not = ain't / aren't | shall not = shan't | will not = won't | cannot = can't",
+        "Pronouns: I, We, You, He, She, It, They, There, One"
+      ],
+      "banglaNote": "বাক্যটি Affirmative হলে tag হবে Negative (n't), আর Negative হলে tag হবে Positive। 'am' থাকলে positive-এর tag হয় aren't I / ain't I।",
+      "boardExampleIds": [
+        "ssc-2026-dhaka-a",
+        "ssc-2026-dhaka-e",
+        "ssc-2025-dinajpur-b",
+        "ssc-2024-rajshahi-d",
+        "ssc-2011-chattogram-a",
+        "ssc-2009-jashore-e",
+        "ssc-2023-mymensingh-d"
+      ]
+    },
+    {
+      "id": "rule-2",
+      "kind": "rule",
+      "number": 2,
+      "title": "No Auxiliary? Use do / does / did + Noun → Pronoun",
+      "summary": "When a statement has no auxiliary verb, use do/does for V1 (present) and did for V2 (past). Convert Noun subjects to He, She, It, or They.",
+      "formula": "V1 → do / does | V2 → did | Noun → He / She / It / They",
+      "highlights": [
+        "Noun (male singular) → he | Noun (female singular) → she",
+        "Thing / abstract / gerund / infinitive → it | Plural noun → they",
+        "Base verb (V1) → don't | Verb + s/es (V1) → doesn't | Past verb (V2) → didn't"
+      ],
+      "banglaNote": "বাক্যে auxiliary না থাকলে main verb দেখো: V1 হলে do/does, V2 হলে did। Subject Noun হলে তার pronoun (he/she/it/they) বসাও।",
+      "boardExampleIds": [
+        "ssc-2026-rajshahi-b",
+        "ssc-2026-cumilla-a",
+        "ssc-2025-dinajpur-d",
+        "ssc-2023-jashore-e"
+      ]
+    },
+    {
+      "id": "rule-3",
+      "kind": "rule",
+      "number": 3,
+      "title": "Negative & Semi-Negative Words (Positive Tag)",
+      "summary": "Statements containing negative or semi-negative words take a POSITIVE tag. Watch out: 'a little' and 'a few' are POSITIVE!",
+      "formula": "hardly / seldom / scarcely / little / few / never / nobody / nothing / no / too...to → Positive Tag",
+      "highlights": [
+        "Negative: hardly, seldom, scarcely, little, few, never, nobody, nothing, no, none, neither, too...to",
+        "Positive exception: a little / a few → Negative Tag!"
+      ],
+      "banglaNote": "hardly, seldom, scarcely, little, few, never, nobody, nothing, no, too...to থাকলে বাক্যটি Negative ধরা হয় → তাই tag হবে Positive। কিন্তু a little / a few থাকলে বাক্যটি Positive!",
+      "boardExampleIds": [
+        "ssc-2026-dhaka-c",
+        "ssc-2025-rajshahi-a",
+        "ssc-2025-sylhet-b",
+        "ssc-2023-mymensingh-g",
+        "ssc-2020-chattogram-b",
+        "ssc-2019-cumilla-c"
+      ]
+    },
+    {
+      "id": "rule-4",
+      "kind": "rule",
+      "number": 4,
+      "title": "Indefinite Pronouns (-body / -one / -thing / each of)",
+      "summary": "Subjects ending in -body or -one (and phrases like each of / none of / neither of) take 'they' with a plural verb; subjects ending in -thing take 'it' with a singular verb.",
+      "formula": "-body / -one / each of... → they | -thing → it",
+      "highlights": [
+        "everybody, everyone, somebody, someone, anybody, anyone, nobody, no one, none → they (plural verb: do/are/were/have)",
+        "everything, something, anything, nothing → it (singular verb: is/was/does/has)"
+      ],
+      "banglaNote": "-body, -one, each of... থাকলে subject 'they' (verb plural হবে); আর -thing থাকলে subject 'it' (verb singular হবে)।",
+      "boardExampleIds": [
+        "ssc-2026-jashore-b",
+        "ssc-2025-cumilla-d",
+        "ssc-2024-chattogram-c",
+        "ssc-2016-dhaka-d"
+      ]
+    },
+    {
+      "id": "rule-5",
+      "kind": "rule",
+      "number": 5,
+      "title": "Imperative Sentences (Let's vs Verb / Don't / Let me)",
+      "summary": "Proposals starting with Let's / Let us always take 'shall we?'. Commands, requests, and permissions (Verb, Don't, Never, Please, Kindly, Let me/him/them) take 'will you?' (or 'won't you?' for positive commands).",
+      "formula": "Let's / Let us → shall we? | Verb / Don't / Never / Plz / Kindly / Let me-him-them → will you?",
+      "highlights": [
+        "Let's / Let us → shall we?",
+        "Don't / Never + Verb → will you? (always positive)",
+        "Verb / Please / Kindly / Let me / Let him / Let them → will you? (or won't you? for polite invitation)"
+      ],
+      "banglaNote": "Let's / Let us থাকলে চোখ বন্ধ করে shall we?। আর Verb, Don't, Never, Please, Kindly বা Let me/him/them দিয়ে শুরু হলে will you? (positive আদেশে won't you?-ও গ্রহণযোগ্য)।",
+      "boardExampleIds": [
+        "ssc-2026-jashore-e",
+        "ssc-2026-mymensingh-c",
+        "ssc-2025-chattogram-b",
+        "ssc-2024-chattogram-d",
+        "ssc-2024-cumilla-d"
+      ]
+    },
+    {
+      "id": "rule-6",
+      "kind": "rule",
+      "number": 6,
+      "title": "Exclamatory Sentences (How / What)",
+      "summary": "Find the Subject + Verb at the end of the exclamatory sentence to form the tag. If no subject and verb are present, assume 'it is' → isn't it?",
+      "formula": "How/What + ... + Subject + Verb | No Subject+Verb → it is (isn't it?)",
+      "highlights": [
+        "With Subject + Verb: 'How nice the flowers are,' → aren't they?",
+        "Without Subject + Verb: 'What a pity,' → isn't it? | 'How nice,' → isn't it?"
+      ],
+      "banglaNote": "Exclamatory বাক্যে শেষের Subject + Verb দেখে tag করতে হয়। আর Subject ও Verb না থাকলে 'it is' ধরে 'isn't it?' বসাও।",
+      "boardExampleIds": [
+        "ssc-2026-rajshahi-c",
+        "ssc-2024-jashore-d",
+        "ssc-2019-chattogram-d",
+        "ssc-2016-chattogram-c"
+      ]
+    },
+    {
+      "id": "rule-7",
+      "kind": "rule",
+      "number": 7,
+      "title": "Idiomatic Greetings & Wishes",
+      "summary": "Short idiomatic greetings and wishes omit 'I' + present verb (e.g., 'I thank you', 'I wish you good morning'), so their tag is 'don't I?'.",
+      "formula": "Thank you / Good morning, sir → don't I?",
+      "highlights": [
+        "Thank you (very much), → don't I?",
+        "Good morning, sir, → don't I?"
+      ],
+      "banglaNote": "Thank you বা Good morning, sir জাতীয় greeting-এ মূলত 'I thank/wish you' উহ্য থাকে—তাই tag হয় don't I?।",
+      "boardExampleIds": ["ssc-2023-mymensingh-f", "ssc-2019-jashore-c"]
+    },
+    {
+      "id": "trap-1",
+      "kind": "trap",
+      "number": 1,
+      "title": "Trap 1: Special Subjects",
+      "summary": "Watch out for tricky subjects that look plural or human but take a special pronoun in the tag.",
+      "highlights": [
+        "Abstract quality ('the mother rose in her') → it",
+        "Quoted word (\"'She' is a pronoun\") → it",
+        "Noun Clause subject ('What he said') → it",
+        "as well as / along with → প্রথম subject অনুযায়ী",
+        "Slow and steady (single idea) → it",
+        "... of us → we | ... of you → you | ... of them → they",
+        "Personification (Bangladesh, Motherland, Moon, Nature) → she / it",
+        "Rhetorical Who subject (কেউ না অর্থে, যেমন 'Who forgets...?') → they"
+      ],
+      "banglaNote": "এই special subject-গুলো SSC বোর্ডে বারবার আসে! বিশেষ করে 'the mother rose in her' → it, quoted word → it, এবং 'as well as / along with' থাকলে প্রথম subject অনুযায়ী pronoun হয়।",
+      "boardExampleIds": [
+        "ssc-2024-cumilla-b",
+        "ssc-2023-sylhet-c",
+        "ssc-2023-dinajpur-a",
+        "ssc-2026-mymensingh-e",
+        "ssc-2024-cumilla-a",
+        "ssc-2025-dhaka-d",
+        "ssc-2022-jashore-e",
+        "ssc-2026-dinajpur-a"
+      ]
+    },
+    {
+      "id": "trap-2",
+      "kind": "trap",
+      "number": 2,
+      "title": "Trap 2: V1 = V2 Verbs (let, put, cut, cast, shut)",
+      "summary": "Verbs whose V1 and V2 forms are identical (let, put, cut, cast, shut) have no 's/es' after a 3rd person singular subject (He/She/It/Name) ONLY when they are in the Past Tense (V2).",
+      "formula": "3rd Person Singular (He/She/It/Name) + let/put/cut/cast/shut (no -s) → Past (V2) → didn't",
+      "highlights": [
+        "V1 = V2: let, put, cut, cast, shut, hit, hurt, cost, set, spread",
+        "'He put the bag here,' → didn't he? (not doesn't he?)",
+        "'He let me do the work,' → didn't he?"
+      ],
+      "banglaNote": "let, put, cut, cast, shut — এদের V1 ও V2 একই। 3rd person singular subject (He/She/It/Name)-এর পর s/es না থাকলে এটা Past (V2) → didn't বসাও।",
+      "boardExampleIds": [
+        "ssc-2025-dinajpur-c",
+        "ssc-2023-sylhet-d",
+        "ssc-2022-sylhet-d",
+        "ssc-2011-cumilla-a",
+        "ssc-2009-dhaka-b"
+      ]
+    },
+    {
+      "id": "trap-3",
+      "kind": "trap",
+      "number": 3,
+      "title": "Trap 3: Complex Sentences (I think / We hope)",
+      "summary": "In complex sentences, the tag normally follows the main clause. However, when the main clause is 'I think', 'We hope', 'I believe', or 'I suppose', many board answer keys form the tag from the subordinate clause.",
+      "formula": "Main Clause tag (standard) | I think / We hope + Subordinate Clause → often Subordinate tag in Board Keys",
+      "highlights": [
+        "Standard main clause: 'We hope that everybody will love his motherland,' → don't we?",
+        "Subordinate clause in board keys: 'We hope that nobody will derail from the right path,' → will they? / don't we?",
+        "Subordinate clause: 'We think, he doesn't know how to play tennis,' → does he?"
+      ],
+      "banglaNote": "Complex sentence-এ সাধারণত main clause দেখে tag হয়; তবে I think / We hope যুক্ত হলে অনেক board key-তে subordinate clause-ও থাকে। পরীক্ষায় দুটির যেকোনো একটি বা context অনুযায়ী subordinate clause বেশি প্রচলিত।",
+      "boardExampleIds": [
+        "ssc-2024-mymensingh-e",
+        "ssc-2017-rajshahi-e",
+        "ssc-2016-barishal-c",
+        "ssc-2016-dinajpur-c",
+        "ssc-2011-dhaka-a"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-rule-1-a",
+      "ruleId": "rule-1",
+      "statement": "I am ready to take the SSC exam,",
+      "answers": ["aren't I?", "ain't I?"],
+      "explanation": "Positive 'am' takes 'aren't I?' (or 'ain't I?') in the tag."
+    },
+    {
+      "id": "ex-rule-1-b",
+      "ruleId": "rule-1",
+      "statement": "We shall overcome all obstacles,",
+      "answers": ["shan't we?"],
+      "explanation": "The short negative form of 'shall' is 'shan't'."
+    },
+    {
+      "id": "ex-rule-2-a",
+      "ruleId": "rule-2",
+      "statement": "Honesty brings peace to our mind,",
+      "answers": ["doesn't it?"],
+      "explanation": "'brings' is V1 + s (singular abstract noun 'Honesty' → it), so 'doesn't it?'."
+    },
+    {
+      "id": "ex-rule-2-b",
+      "ruleId": "rule-2",
+      "statement": "Our heroes sacrificed their lives in 1971,",
+      "answers": ["didn't they?"],
+      "explanation": "'sacrificed' is V2 (past) and 'Our heroes' is plural (they), so 'didn't they?'."
+    },
+    {
+      "id": "ex-rule-3-a",
+      "ruleId": "rule-3",
+      "statement": "A busy person seldom wastes time,",
+      "answers": ["does he?", "does she?"],
+      "explanation": "'seldom' is semi-negative, so the tag is positive: 'does he?'."
+    },
+    {
+      "id": "ex-rule-3-b",
+      "ruleId": "rule-3",
+      "statement": "I have a few friends in this town,",
+      "answers": ["haven't I?", "don't I?"],
+      "explanation": "'a few' is POSITIVE (unlike 'few'), so the tag must be negative!"
+    },
+    {
+      "id": "ex-rule-4-a",
+      "ruleId": "rule-4",
+      "statement": "Nothing can stop a determined student,",
+      "answers": ["can it?"],
+      "explanation": "'Nothing' is negative and '-thing' takes 'it', so 'can it?'."
+    },
+    {
+      "id": "ex-rule-4-b",
+      "ruleId": "rule-4",
+      "statement": "Each of the players performed well,",
+      "answers": ["didn't they?"],
+      "explanation": "'Each of...' takes 'they' in the tag; 'performed' is V2, so 'didn't they?'."
+    },
+    {
+      "id": "ex-rule-5-a",
+      "ruleId": "rule-5",
+      "statement": "Let's revise all the board questions together,",
+      "answers": ["shall we?"],
+      "explanation": "'Let's' always takes 'shall we?'."
+    },
+    {
+      "id": "ex-rule-5-b",
+      "ruleId": "rule-5",
+      "statement": "Let him finish his homework first,",
+      "answers": ["will you?", "won't you?"],
+      "explanation": "'Let him...' is not 'Let's'; it is an imperative permission, so 'will you?'."
+    },
+    {
+      "id": "ex-rule-6-a",
+      "ruleId": "rule-6",
+      "statement": "What a brilliant idea,",
+      "answers": ["isn't it?"],
+      "explanation": "No subject and verb in the exclamatory phrase → assume 'it is' → 'isn't it?'."
+    },
+    {
+      "id": "ex-rule-6-b",
+      "ruleId": "rule-6",
+      "statement": "How sweetly the nightingale sings!",
+      "answers": ["doesn't it?"],
+      "explanation": "Subject is 'the nightingale' (it) and verb is 'sings' (V1+s) → 'doesn't it?'."
+    },
+    {
+      "id": "ex-rule-7-a",
+      "ruleId": "rule-7",
+      "statement": "Thank you for your kind help,",
+      "answers": ["don't I?"],
+      "explanation": "Idiomatic greeting/wish ('I thank you') takes 'don't I?'."
+    },
+    {
+      "id": "ex-trap-1-a",
+      "ruleId": "trap-1",
+      "statement": "'He' is a personal pronoun,",
+      "answers": ["isn't it?"],
+      "explanation": "A quoted word ('He') is treated as a thing/word → pronoun 'it'."
+    },
+    {
+      "id": "ex-trap-1-b",
+      "ruleId": "trap-1",
+      "statement": "Rina as well as her sisters was present,",
+      "answers": ["wasn't she?"],
+      "explanation": "With 'as well as', the tag follows the first subject ('Rina' → she)."
+    },
+    {
+      "id": "ex-trap-1-c",
+      "ruleId": "trap-1",
+      "statement": "Most of us respect our teachers,",
+      "answers": ["don't we?"],
+      "explanation": "'... of us' takes 'we' in the tag."
+    },
+    {
+      "id": "ex-trap-2-a",
+      "ruleId": "trap-2",
+      "statement": "She cut the cake into six pieces,",
+      "answers": ["didn't she?"],
+      "explanation": "'cut' has no '-s' after 3rd person singular 'She', so it is V2 (past) → 'didn't she?'."
+    },
+    {
+      "id": "ex-trap-2-b",
+      "ruleId": "trap-2",
+      "statement": "The shopkeeper shut the gate at 9 pm,",
+      "answers": ["didn't he?", "didn't she?"],
+      "explanation": "'shut' has no '-s' after singular 'The shopkeeper', so it is V2 (past) → 'didn't he?'."
+    },
+    {
+      "id": "ex-trap-3-a",
+      "ruleId": "trap-3",
+      "statement": "I think he will succeed in life,",
+      "answers": ["won't he?", "don't I?"],
+      "explanation": "With 'I think', board keys commonly tag the subordinate clause ('won't he?'), though main-clause 'don't I?' is also accepted."
+    }
+  ]
+}

@@ -28,15 +28,15 @@
 
 ## Phase 2 — Tag Questions Data Redesign & Validation
 
-- [ ] Create strict TypeScript types (`src/lib/types/common.types.ts`, `tag-question.types.ts`) with zero `any`
-- [ ] Create `src/data/lessons/tag-questions.json` containing:
-  - [ ] **Rules 1–7:** Auxiliary/Yes↔No/Pronoun + Short Forms (`ain't/aren't`, `shan't`, `won't`, `can't`), Noun→Pronoun & V1/V2, Negative words (`hardly`, `seldom`, `scarcely`, `little`, `few`, `never`, `nobody`, `nothing`, `no`, `too...to` vs `a little`/`a few`), `-body/-one/each of`→`they` & `-thing`→`it`, Imperatives (`Let's`/`Let us`→`shall we?`, `Verb/Don't/Never/Plz/Kindly/Let me-him-them`→`will you?`), Exclamatory (`How/What`), Idiomatic Greetings & Wishes (`Thank you`, `Good morning, sir`)
-  - [ ] **Traps 1–3:** Special Subjects (abstract quality, quoted word, noun clause, `as well as`/`along with`, `Slow and steady`, `... of us/you/them`, personification, rhetorical `Who`), `V1 = V2` (`let`, `put`, `cut`, `cast`, `shut`), Complex sentences (`I think` / `We hope` vs main clause)
-  - [ ] **Linked Board Examples:** Each rule/trap references real SSC Board Question IDs
-  - [ ] **Interactive Exercises:** Per-rule practice drills with instant answer checking & explanations
-- [ ] Create `src/data/board-questions/ssc/tag-questions.json` with all SSC Board Questions (2007–2026 across all 9 Boards + All Board 2018), enriched with `ruleId`/`trapId` tags
-- [ ] Implement `scripts/validate-data.ts` to verify unique IDs, valid boards/years, and valid `ruleId`/`exampleId` references
-- [ ] Verify `npm run validate:data` passes
+- [x] Create strict TypeScript types (`src/lib/types/common.types.ts`, `tag-question.types.ts`) with zero `any`
+- [x] Create `src/data/lessons/tag-questions.json` containing:
+  - [x] **Rules 1–7:** Auxiliary/Yes↔No/Pronoun + Short Forms (`ain't/aren't`, `shan't`, `won't`, `can't`), Noun→Pronoun & V1/V2, Negative words (`hardly`, `seldom`, `scarcely`, `little`, `few`, `never`, `nobody`, `nothing`, `no`, `too...to` vs `a little`/`a few`), `-body/-one/each of`→`they` & `-thing`→`it`, Imperatives (`Let's`/`Let us`→`shall we?`, `Verb/Don't/Never/Plz/Kindly/Let me-him-them`→`will you?`), Exclamatory (`How/What`), Idiomatic Greetings & Wishes (`Thank you`, `Good morning, sir`)
+  - [x] **Traps 1–3:** Special Subjects (abstract quality, quoted word, noun clause, `as well as`/`along with`, `Slow and steady`, `... of us/you/them`, personification, rhetorical `Who`), `V1 = V2` (`let`, `put`, `cut`, `cast`, `shut`), Complex sentences (`I think` / `We hope` vs main clause)
+  - [x] **Linked Board Examples:** Each rule/trap references real SSC Board Question IDs
+  - [x] **Interactive Exercises:** Per-rule practice drills with instant answer checking & explanations
+- [x] Create `src/data/board-questions/ssc/tag-questions.json` with all 723 SSC Board Questions (2007–2026 across all 9 Boards + All Board 2018), enriched with `ruleIds` tags
+- [x] Implement `scripts/validate-data.ts` to verify unique IDs, valid boards/years, and valid `ruleId`/`exampleId` references
+- [x] Verify `npm run validate:data` passes
 
 ---
 
@@ -91,3 +91,4 @@
 
 - **2026-12-20:** Created full specification suite (`docs/01`–`06`), updated stack to latest versions + strict no-`any` TypeScript rule, redesigned Tag Questions JSON schema for Rules + Board Examples + Exercises + Dynamic Board Bank, and created `docs/TASK-AND-PROGRESS.md`.
 - **2026-12-20 (Phase 1 Done):** Scaffolded Vite 8.4.4 + Svelte 5.61.1 + TypeScript 7.1.2 + Tailwind CSS 4.3.5 + `@lucide/svelte`; configured `tsconfig.json` (strict + `@sveltejs/ts-content-mapper`), `.oxlintrc.json` (`typescript/no-explicit-any: "error"`), Prettier, `vite.config.ts` (`manualChunks` + path aliases), and `src/app.css` design tokens. Verified `svelte-check`, `oxlint`, and `vite build` all pass with 0 errors.
+- **2026-12-20 (Phase 2 Done):** Created strict types (`common.types.ts`, `tag-question.types.ts`), `src/data/lessons/tag-questions.json` (Rules 1–7, Traps 1–3, linked Board Examples, 19 targeted Exercises), `src/data/board-questions/ssc/tag-questions.json` (723 SSC Board Questions 2007–2026 tagged with `ruleIds`), and `scripts/validate-data.ts`. Verified `validate:data` and `oxlint` pass with 0 errors.
