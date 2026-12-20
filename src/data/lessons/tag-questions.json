@@ -135,10 +135,7 @@
       "title": "Idiomatic Greetings & Wishes",
       "summary": "Short idiomatic greetings and wishes omit 'I' + present verb (e.g., 'I thank you', 'I wish you good morning'), so their tag is 'don't I?'.",
       "formula": "Thank you / Good morning, sir → don't I?",
-      "highlights": [
-        "Thank you (very much), → don't I?",
-        "Good morning, sir, → don't I?"
-      ],
+      "highlights": ["Thank you (very much), → don't I?", "Good morning, sir, → don't I?"],
       "banglaNote": "Thank you বা Good morning, sir জাতীয় greeting-এ মূলত 'I thank/wish you' উহ্য থাকে—তাই tag হয় don't I?।",
       "boardExampleIds": ["ssc-2023-mymensingh-f", "ssc-2019-jashore-c"]
     },

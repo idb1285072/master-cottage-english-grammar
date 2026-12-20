@@ -16,10 +16,7 @@ function getInitialTheme(): ThemeMode {
   if (stored.theme === 'dark' || stored.theme === 'light') {
     return stored.theme;
   }
-  if (
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-color-scheme: dark)').matches
-  ) {
+  if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
     return 'dark';
   }
   return 'light';
@@ -34,7 +31,9 @@ function applyThemeToDom(theme: ThemeMode): void {
 
 class PreferencesState {
   #theme = $state<ThemeMode>(getInitialTheme());
-  #studyMode = $state<StudyMode>(readStorage<StoredPreferences>('preferences', DEFAULT_PREFS).studyMode);
+  #studyMode = $state<StudyMode>(
+    readStorage<StoredPreferences>('preferences', DEFAULT_PREFS).studyMode,
+  );
 
   constructor() {
     applyThemeToDom(this.#theme);

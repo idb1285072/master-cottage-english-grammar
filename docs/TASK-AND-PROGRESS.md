@@ -53,9 +53,9 @@
 
 ## Phase 4 — Mobile-First UI Shell & Design System Components
 
-- [ ] Build `src/components/ui/*` (`AppButton`, `AppBadge`, `AppCard`, `AppChip`, `AppInput`, `AppSelect`, `AppSkeleton`, `EmptyState`)
-- [ ] Build `src/components/layout/*` (`AppHeader`, `MobileBottomNav`, `DesktopSidebar`, `PageContainer`)
-- [ ] Wire `src/App.svelte` with responsive shell and `[data-theme]` switching
+- [x] Build `src/components/ui/*` (`AppButton`, `AppBadge`, `AppCard`, `AppChip`, `AppInput`, `AppSelect`, `AppSkeleton`, `EmptyState`)
+- [x] Build `src/components/layout/*` (`AppHeader`, `MobileBottomNav`, `DesktopSidebar`, `PageContainer`)
+- [x] Wire `src/App.svelte` with responsive shell and `[data-theme]` switching
 
 ---
 
@@ -93,3 +93,4 @@
 - **2026-12-20 (Phase 1 Done):** Scaffolded Vite 8.4.4 + Svelte 5.61.1 + TypeScript 7.1.2 + Tailwind CSS 4.3.5 + `@lucide/svelte`; configured `tsconfig.json` (strict + `@sveltejs/ts-content-mapper`), `.oxlintrc.json` (`typescript/no-explicit-any: "error"`), Prettier, `vite.config.ts` (`manualChunks` + path aliases), and `src/app.css` design tokens. Verified `svelte-check`, `oxlint`, and `vite build` all pass with 0 errors.
 - **2026-12-20 (Phase 2 Done):** Created strict types (`common.types.ts`, `tag-question.types.ts`), `src/data/lessons/tag-questions.json` (Rules 1–7, Traps 1–3, linked Board Examples, 19 targeted Exercises), `src/data/board-questions/ssc/tag-questions.json` (723 SSC Board Questions 2007–2026 tagged with `ruleIds`), and `scripts/validate-data.ts`. Verified `validate:data` and `oxlint` pass with 0 errors.
 - **2026-12-20 (Phase 3 Done):** Implemented utilities (`storage.ts`, `debounce.ts`, `cn.ts`, `answer-matcher.ts`), Svelte 5 Runes state (`preferences.svelte.ts`, `progress.svelte.ts`), lazy-loading services (`tag-lesson.service.ts`, `board-bank.service.ts`), and hash SPA router (`routes.ts`, `router.svelte.ts`). Verified `oxlint`, `validate:data`, `svelte-check`, and `vite build` all pass with 0 errors.
+- **2026-12-20 (Phase 4 Done):** Built all 8 UI primitives (`src/components/ui/*`), 4 responsive layout components (`AppHeader`, `MobileBottomNav`, `DesktopSidebar`, `PageContainer`), and wired `src/App.svelte` with hash navigation and light/dark theme switching. Verified `oxlint`, `validate:data`, `svelte-check`, and `vite build` all pass with 0 errors.

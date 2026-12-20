@@ -1,9 +1,5 @@
 import type { EducationBoard } from '@lib/types/common.types';
-import type {
-  TagBoardDataset,
-  TagBoardItem,
-  TagBoardSet,
-} from '@lib/types/tag-question.types';
+import type { TagBoardDataset, TagBoardItem, TagBoardSet } from '@lib/types/tag-question.types';
 
 export interface BoardFilterCriteria {
   year?: number | 'all';
@@ -34,11 +30,7 @@ export function filterTagBoardQuestions(
     if (criteria.year !== undefined && criteria.year !== 'all' && item.year !== criteria.year) {
       return false;
     }
-    if (
-      criteria.board !== undefined &&
-      criteria.board !== 'all' &&
-      item.board !== criteria.board
-    ) {
+    if (criteria.board !== undefined && criteria.board !== 'all' && item.board !== criteria.board) {
       return false;
     }
     if (
