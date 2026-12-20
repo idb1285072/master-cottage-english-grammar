@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+:root {
+  /* Surfaces */
+  --mc-surface-canvas: #f8fafc;
+  --mc-surface-card: #ffffff;
+  --mc-surface-elevated: #f1f5f9;
+  --mc-surface-formula: #eef2ff;
+
+  /* Text */
+  --mc-text-primary: #0f172a;
+  --mc-text-secondary: #475569;
+  --mc-text-muted: #64748b;
+
+  /* Brand & Accents */
+  --mc-accent-primary: #4f46e5;
+  --mc-accent-primary-hover: #4338ca;
+  --mc-accent-soft: #e0e7ff;
+  --mc-accent-secondary: #0d9488;
+
+  /* Semantic Feedback */
+  --mc-success-bg: #ecfdf5;
+  --mc-success-text: #065f46;
+  --mc-error-bg: #fef2f2;
+  --mc-error-text: #991b1b;
+  --mc-warning-bg: #fffbeb;
+  --mc-warning-text: #92400e;
+
+  /* Borders & Radii */
+  --mc-border-subtle: #e2e8f0;
+  --mc-border-strong: #cbd5e1;
+  --mc-radius-md: 0.75rem;
+  --mc-radius-lg: 1rem;
+  --mc-radius-full: 9999px;
+
+  /* Shadows */
+  --mc-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme='dark'] {
+  --mc-surface-canvas: #0b1120;
+  --mc-surface-card: #111827;
+  --mc-surface-elevated: #1e293b;
+  --mc-surface-formula: #1e1b4b;
+
+  --mc-text-primary: #f8fafc;
+  --mc-text-secondary: #cbd5e1;
+  --mc-text-muted: #94a3b8;
+
+  --mc-accent-primary: #818cf8;
+  --mc-accent-primary-hover: #6366f1;
+  --mc-accent-soft: #312e81;
+  --mc-accent-secondary: #2dd4bf;
+
+  --mc-success-bg: #064e3b;
+  --mc-success-text: #a7f3d0;
+  --mc-error-bg: #7f1d1d;
+  --mc-error-text: #fecaca;
+  --mc-warning-bg: #78350f;
+  --mc-warning-text: #fde68a;
+
+  --mc-border-subtle: #1e293b;
+  --mc-border-strong: #334155;
+  --mc-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+@layer base {
+  html {
+    font-family:
+      'Plus Jakarta Sans',
+      'Inter',
+      'Noto Sans Bengali',
+      system-ui,
+      -apple-system,
+      sans-serif;
+    background-color: var(--mc-surface-canvas);
+    color: var(--mc-text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--mc-surface-canvas);
+    color: var(--mc-text-primary);
+  }
+}
