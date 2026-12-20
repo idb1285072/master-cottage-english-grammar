@@ -78,12 +78,12 @@
 
 ## Phase 6 — Verification, Performance & Production Build
 
-- [ ] Write Vitest unit tests (`answer-matcher`, `board-bank.service`, `tag-lesson.service`, `storage`)
-- [ ] Run `npm run validate:data` (0 errors)
-- [ ] Run `npm run check` (`svelte-check`, 0 errors)
-- [ ] Run `npm run lint` (0 `any`, 0 ESLint errors)
-- [ ] Run `npm run test:unit` (all passing)
-- [ ] Run `npm run build` and verify chunk splitting & bundle size
+- [x] Write Vitest unit tests (`answer-matcher`, `board-bank.service`, `tag-lesson.service`, `storage`)
+- [x] Run `npm run validate:data` (0 errors)
+- [x] Run `npm run check` (`svelte-check`, 0 errors)
+- [x] Run `npm run lint` (0 `any`, 0 errors)
+- [x] Run `npm run test:unit` (all passing)
+- [x] Run `npm run build` and verify chunk splitting & bundle size
 
 ---
 
@@ -95,3 +95,6 @@
 - **2026-12-20 (Phase 3 Done):** Implemented utilities (`storage.ts`, `debounce.ts`, `cn.ts`, `answer-matcher.ts`), Svelte 5 Runes state (`preferences.svelte.ts`, `progress.svelte.ts`), lazy-loading services (`tag-lesson.service.ts`, `board-bank.service.ts`), and hash SPA router (`routes.ts`, `router.svelte.ts`). Verified `oxlint`, `validate:data`, `svelte-check`, and `vite build` all pass with 0 errors.
 - **2026-12-20 (Phase 4 Done):** Built all 8 UI primitives (`src/components/ui/*`), 4 responsive layout components (`AppHeader`, `MobileBottomNav`, `DesktopSidebar`, `PageContainer`), and wired `src/App.svelte` with hash navigation and light/dark theme switching. Verified `oxlint`, `validate:data`, `svelte-check`, and `vite build` all pass with 0 errors.
 - **2026-12-20 (Phase 5 Done):** Implemented all 5 lazy-loaded feature pages (`HomePage`, `RulesPage`, `ExercisesPage`, `BoardBankPage`, `BookmarksPage`) with dynamic Board Examples, Study/Practice modes, Board Set vs Individual views, and local progress/bookmarks. Verified `oxlint`, `validate:data`, `svelte-check` (0 warnings), and `vite build` all pass cleanly.
+- **2026-12-20 (Phase 6 Done):** Added 4 Vitest unit test suites (11 tests passing), verified `validate:data`, `svelte-check` (0 errors, 0 warnings), `oxlint` (0 errors on 40 files), and `vite build` (initial `index.js` 5.49 kB gzip, lazy page & JSON chunks). All 6 phases complete!
+- **2026-12-20 (Phase 5 Done):** Implemented all 5 lazy-loaded feature pages (`HomePage`, `RulesPage`, `ExercisesPage`, `BoardBankPage`, `BookmarksPage`) with dynamic Board Examples, Study/Practice modes, Board Set vs Individual views, and local progress/bookmarks. Verified `oxlint`, `validate:data`, `svelte-check` (0 warnings), and `vite build` all pass cleanly.
+- **2026-12-20 (Phase 6 Done):** Added 4 Vitest unit test suites (11 tests passing), verified `validate:data`, `svelte-check` (0 errors, 0 warnings), `oxlint` (0 errors on 40 files), and `vite build` (initial `index.js` 5.49 kB gzip, lazy page & JSON chunks). All 6 phases complete!
