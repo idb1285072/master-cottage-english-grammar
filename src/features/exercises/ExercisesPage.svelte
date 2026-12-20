@@ -18,6 +18,17 @@
     status: 'idle' | 'correct' | 'incorrect' | 'revealed';
   }
 
+  const QUICK_TAGS = [
+    "isn't it?",
+    "aren't I?",
+    "don't they?",
+    "doesn't it?",
+    "didn't he?",
+    'shall we?',
+    'will you?',
+    'can it?',
+  ] as const;
+
   let loading = $state(true);
   let rules = $state<TagRule[]>([]);
   let allExercises = $state<TagExerciseItem[]>([]);
@@ -75,7 +86,9 @@
         }
       }
     }
-    return { answered, correct, total: visibleExercises.length };
+    const percent =
+      visibleExercises.length > 0 ? Math.round((answered / visibleExercises.length) * 100) : 0;
+    return { answered, correct, total: visibleExercises.length, percent };
   });
 
   function getState(id: string): ExerciseState {
@@ -86,8 +99,13 @@
     const prev = getState(id);
     statesById = {
       ...statesById,
-      [id]: { ...prev, input: value, status: prev.status === 'idle' ? 'idle' : 'idle' },
+      [id]: { ...prev, input: value, status: 'idle' },
     };
+  }
+
+  function applyQuickTag(ex: TagExerciseItem, tag: string): void {
+    updateInput(ex.id, tag);
+    checkAnswer(ex);
   }
 
   function checkAnswer(ex: TagExerciseItem): void {
@@ -120,7 +138,7 @@
     <div>
       <h2 class="text-xl font-bold text-[var(--mc-text-primary)]">Tag Questions Exercises</h2>
       <p class="mt-0.5 text-sm text-[var(--mc-text-secondary)]">
-        Type the tag (e.g. <code>isn't it?</code>) and press Enter or Check.
+        Type the tag or tap a quick suggestion chip below.
       </p>
     </div>
 
@@ -141,13 +159,28 @@
       <AppSkeleton lines={3} />
     </div>
   {:else}
-    <AppCard padding="sm">
+    <AppCard padding="sm" class="space-y-3">
       <AppSelect
         id="exercise-rule-filter"
         label="Filter by Rule or Trap"
         bind:value={selectedRuleId}
         options={ruleOptions}
       />
+
+      <div>
+        <div
+          class="mb-1 flex items-center justify-between text-xs font-medium text-[var(--mc-text-muted)]"
+        >
+          <span>Session Progress</span>
+          <span>{sessionStats.answered} / {sessionStats.total} answered</span>
+        </div>
+        <div class="h-2 w-full overflow-hidden rounded-full bg-[var(--mc-surface-elevated)]">
+          <div
+            class="h-full rounded-full bg-[var(--mc-accent-primary)] transition-all duration-300"
+            style={`width: ${sessionStats.percent}%`}
+          ></div>
+        </div>
+      </div>
     </AppCard>
 
     {#if visibleExercises.length === 0}
@@ -166,15 +199,23 @@
                 Exercise {index + 1} of {visibleExercises.length}
               </span>
               {#if ruleLookup.get(ex.ruleId)}
-                <AppBadge tone={ruleLookup.get(ex.ruleId)?.kind === 'trap' ? 'warning' : 'neutral'}>
-                  {ruleLookup.get(ex.ruleId)?.kind === 'trap'
-                    ? `Trap ${ruleLookup.get(ex.ruleId)?.number}`
-                    : `Rule ${ruleLookup.get(ex.ruleId)?.number}`}
-                </AppBadge>
+                <button
+                  type="button"
+                  onclick={() => router.navigate('/rules', { rule: ex.ruleId })}
+                  class="cursor-pointer"
+                >
+                  <AppBadge
+                    tone={ruleLookup.get(ex.ruleId)?.kind === 'trap' ? 'warning' : 'neutral'}
+                  >
+                    {ruleLookup.get(ex.ruleId)?.kind === 'trap'
+                      ? `Trap ${ruleLookup.get(ex.ruleId)?.number}`
+                      : `Rule ${ruleLookup.get(ex.ruleId)?.number}`}
+                  </AppBadge>
+                </button>
               {/if}
             </div>
 
-            <p class="mt-2.5 text-base font-medium text-[var(--mc-text-primary)]">
+            <p class="mt-2.5 text-base leading-relaxed font-medium text-[var(--mc-text-primary)]">
               {ex.statement}
               <span class="font-semibold text-[var(--mc-accent-primary)]">______?</span>
             </p>
@@ -204,6 +245,19 @@
                   Reveal
                 </AppButton>
               </div>
+            </div>
+
+            <!-- Mobile-First Quick Tap Tag Suggestions -->
+            <div class="mt-2.5 flex snap-x gap-1.5 overflow-x-auto pb-1">
+              {#each QUICK_TAGS as tag (tag)}
+                <button
+                  type="button"
+                  onclick={() => applyQuickTag(ex, tag)}
+                  class="min-h-8 shrink-0 snap-start cursor-pointer rounded-full border border-[var(--mc-border-subtle)] bg-[var(--mc-surface-elevated)]/70 px-2.5 py-1 text-xs font-medium text-[var(--mc-text-secondary)] hover:border-[var(--mc-accent-primary)] hover:text-[var(--mc-accent-primary)]"
+                >
+                  {tag}
+                </button>
+              {/each}
             </div>
 
             {#if getState(ex.id).status === 'correct'}

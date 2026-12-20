@@ -1,5 +1,12 @@
 <script lang="ts">
-  import { Bookmark, CheckCircle2, Eye, RotateCcw, XCircle } from '@lucide/svelte';
+  import {
+    Bookmark,
+    CheckCircle2,
+    Eye,
+    RotateCcw,
+    SlidersHorizontal,
+    XCircle,
+  } from '@lucide/svelte';
   import AppBadge from '@components/ui/AppBadge.svelte';
   import AppButton from '@components/ui/AppButton.svelte';
   import AppCard from '@components/ui/AppCard.svelte';
@@ -31,6 +38,8 @@
     status: 'idle' | 'correct' | 'incorrect';
   }
 
+  const QUICK_YEARS = ['all', '2026', '2025', '2024', '2023', '2022'] as const;
+
   let loading = $state(true);
   let allQuestions = $state<readonly TagBoardItem[]>([]);
   let rules = $state<TagRule[]>([]);
@@ -42,6 +51,7 @@
   let debouncedSearch = $state<string>('');
   let viewMode = $state<ViewMode>('sets');
   let pageLimit = $state<number>(15);
+  let filtersExpandedMobile = $state<boolean>(false);
 
   let revealedIds = $state<Record<string, boolean>>({});
   let practiceStates = $state<Record<string, PracticeItemState>>({});
@@ -71,6 +81,13 @@
     debouncedSearch = val;
     pageLimit = 15;
   }, 250);
+
+  const activeFilterCount = $derived(
+    (selectedYear !== 'all' ? 1 : 0) +
+      (selectedBoard !== 'all' ? 1 : 0) +
+      (selectedRule !== 'all' ? 1 : 0) +
+      (debouncedSearch.trim().length > 0 ? 1 : 0),
+  );
 
   const yearOptions = $derived<SelectOption[]>([
     { value: 'all', label: 'All Years (2007–2026)' },
@@ -127,6 +144,25 @@
   function isSetAllRevealed(items: readonly TagBoardItem[]): boolean {
     return items.every((i) => revealedIds[i.id]);
   }
+
+  function getSetPracticeSummary(items: readonly TagBoardItem[]): {
+    checked: number;
+    correct: number;
+  } {
+    let checked = 0;
+    let correct = 0;
+    for (const item of items) {
+      const st = practiceStates[item.id];
+      if (st && st.status !== 'idle') {
+        checked += 1;
+        if (st.status === 'correct') {
+          correct += 1;
+        }
+      }
+    }
+    return { checked, correct };
+  }
+
   function toggleReveal(id: string): void {
     revealedIds = { ...revealedIds, [id]: !revealedIds[id] };
   }
@@ -160,7 +196,7 @@
   }
 </script>
 
-<div class="space-y-5">
+<div class="space-y-4">
   <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <div>
       <h2 class="text-xl font-bold text-[var(--mc-text-primary)]">SSC Board Questions Bank</h2>
@@ -169,7 +205,7 @@
       </p>
     </div>
 
-    <div class="flex flex-wrap gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <AppChip
         active={preferences.studyMode === 'study'}
         onclick={() => preferences.setStudyMode('study')}
@@ -191,7 +227,36 @@
       <AppSkeleton lines={4} />
     </div>
   {:else}
-    <AppCard padding="sm" class="space-y-3">
+    <!-- Mobile Quick Year Chips + Filter Toggle -->
+    <div class="flex items-center justify-between gap-2 md:hidden">
+      <div class="flex snap-x gap-1.5 overflow-x-auto pb-1">
+        {#each QUICK_YEARS as yr (yr)}
+          <AppChip
+            active={selectedYear === yr}
+            onclick={() => {
+              selectedYear = yr;
+              pageLimit = 15;
+            }}
+          >
+            {yr === 'all' ? 'All Years' : yr}
+          </AppChip>
+        {/each}
+      </div>
+      <AppButton
+        variant="outline"
+        size="sm"
+        class="shrink-0"
+        onclick={() => (filtersExpandedMobile = !filtersExpandedMobile)}
+      >
+        <SlidersHorizontal class="h-3.5 w-3.5" />
+        Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+      </AppButton>
+    </div>
+
+    <AppCard
+      padding="sm"
+      class={`${filtersExpandedMobile ? 'block' : 'hidden'} space-y-3 md:block`}
+    >
       <div class="grid gap-3 sm:grid-cols-3">
         <AppSelect
           id="filter-year"
@@ -239,10 +304,12 @@
           <AppChip active={viewMode === 'items'} onclick={() => (viewMode = 'items')}>
             Individual
           </AppChip>
-          <AppButton variant="ghost" size="sm" onclick={resetFilters}>
-            <RotateCcw class="h-3.5 w-3.5" />
-            Reset
-          </AppButton>
+          {#if activeFilterCount > 0}
+            <AppButton variant="ghost" size="sm" onclick={resetFilters}>
+              <RotateCcw class="h-3.5 w-3.5" />
+              Reset
+            </AppButton>
+          {/if}
         </div>
       </div>
     </AppCard>
@@ -278,6 +345,10 @@
                   <Eye class="h-3.5 w-3.5" />
                   {isSetAllRevealed(set.items) ? 'Hide All' : 'Show All'}
                 </AppButton>
+              {:else if getSetPracticeSummary(set.items).checked > 0}
+                <AppBadge tone="success">
+                  Score: {getSetPracticeSummary(set.items).correct}/{set.items.length}
+                </AppBadge>
               {/if}
             </div>
 
@@ -365,8 +436,8 @@
                       {#if ruleLookup.get(rId)}
                         <button
                           type="button"
-                          onclick={() => router.navigate('/rules')}
-                          class="cursor-pointer rounded-[var(--mc-radius-full)] bg-[var(--mc-surface-elevated)] px-2 py-0.5 text-[11px] font-semibold text-[var(--mc-text-secondary)] hover:text-[var(--mc-accent-primary)]"
+                          onclick={() => router.navigate('/rules', { rule: rId })}
+                          class="cursor-pointer rounded-[var(--mc-radius-full)] bg-[var(--mc-surface-elevated)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--mc-text-secondary)] hover:text-[var(--mc-accent-primary)]"
                         >
                           {ruleLookup.get(rId)?.kind === 'trap'
                             ? `Trap ${ruleLookup.get(rId)?.number}`
@@ -414,7 +485,7 @@
               </button>
             </div>
 
-            <p class="mt-2 text-sm text-[var(--mc-text-primary)] sm:text-base">
+            <p class="mt-2 text-sm leading-relaxed text-[var(--mc-text-primary)] sm:text-base">
               {item.statement}
               {#if preferences.studyMode === 'study'}
                 <button
@@ -454,6 +525,22 @@
                 </div>
               </div>
             {/if}
+
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              {#each item.ruleIds as rId (rId)}
+                {#if ruleLookup.get(rId)}
+                  <button
+                    type="button"
+                    onclick={() => router.navigate('/rules', { rule: rId })}
+                    class="cursor-pointer rounded-[var(--mc-radius-full)] bg-[var(--mc-surface-elevated)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--mc-text-secondary)] hover:text-[var(--mc-accent-primary)]"
+                  >
+                    {ruleLookup.get(rId)?.kind === 'trap'
+                      ? `Trap ${ruleLookup.get(rId)?.number}`
+                      : `Rule ${ruleLookup.get(rId)?.number}`}
+                  </button>
+                {/if}
+              {/each}
+            </div>
           </AppCard>
         {/each}
       </div>

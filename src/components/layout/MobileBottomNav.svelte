@@ -7,7 +7,7 @@
 
 <nav
   aria-label="Mobile Navigation"
-  class="fixed right-0 bottom-0 left-0 z-40 border-t border-[var(--mc-border-subtle)] bg-[var(--mc-surface-card)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm md:hidden"
+  class="fixed right-0 bottom-0 left-0 z-40 border-t border-[var(--mc-border-subtle)] bg-[var(--mc-surface-card)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
 >
   <ul class="m-0 grid list-none grid-cols-5 p-0">
     {#each APP_ROUTES as route (route.id)}
@@ -26,17 +26,24 @@
               : 'text-[var(--mc-text-muted)] hover:text-[var(--mc-text-primary)]',
           )}
         >
-          {#if route.id === 'home'}
-            <Home class="h-5 w-5" />
-          {:else if route.id === 'rules'}
-            <BookOpen class="h-5 w-5" />
-          {:else if route.id === 'exercises'}
-            <GraduationCap class="h-5 w-5" />
-          {:else if route.id === 'board-bank'}
-            <Library class="h-5 w-5" />
-          {:else}
-            <Bookmark class="h-5 w-5" />
-          {/if}
+          <span
+            class={cn(
+              'flex h-7 w-12 items-center justify-center rounded-full transition-colors motion-reduce:transition-none',
+              router.routeId === route.id ? 'bg-[var(--mc-accent-soft)]' : 'bg-transparent',
+            )}
+          >
+            {#if route.id === 'home'}
+              <Home class="h-4.5 w-4.5" />
+            {:else if route.id === 'rules'}
+              <BookOpen class="h-4.5 w-4.5" />
+            {:else if route.id === 'exercises'}
+              <GraduationCap class="h-4.5 w-4.5" />
+            {:else if route.id === 'board-bank'}
+              <Library class="h-4.5 w-4.5" />
+            {:else}
+              <Bookmark class="h-4.5 w-4.5" />
+            {/if}
+          </span>
           <span>{route.label}</span>
         </a>
       </li>

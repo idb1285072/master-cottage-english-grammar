@@ -67,7 +67,6 @@
 @layer base {
   html {
     font-family:
-      'Plus Jakarta Sans',
       'Inter',
       'Noto Sans Bengali',
       system-ui,
@@ -76,6 +75,19 @@
     background-color: var(--mc-surface-canvas);
     color: var(--mc-text-primary);
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+  }
+
+  code,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
   }
 
   body {
@@ -83,5 +95,12 @@
     min-height: 100dvh;
     background-color: var(--mc-surface-canvas);
     color: var(--mc-text-primary);
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }

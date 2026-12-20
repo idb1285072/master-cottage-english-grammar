@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Bookmark, CheckCircle2, GraduationCap, Lightbulb } from '@lucide/svelte';
+  import { Bookmark, CheckCircle2, Eye, GraduationCap, Lightbulb } from '@lucide/svelte';
   import AppBadge from '@components/ui/AppBadge.svelte';
   import AppButton from '@components/ui/AppButton.svelte';
   import AppCard from '@components/ui/AppCard.svelte';
@@ -16,6 +16,7 @@
   let revealedExamples = $state<Record<string, boolean>>({});
   let loading = $state(true);
   let ruleGroups = $state<Array<{ rule: TagRule; examples: TagBoardItem[] }>>([]);
+  let highlightedRuleId = $state<string | null>(router.query['rule'] ?? null);
 
   $effect(() => {
     let cancelled = false;
@@ -30,9 +31,25 @@
     };
   });
 
+  $effect(() => {
+    const targetId = router.query['rule'];
+    if (!loading && targetId) {
+      highlightedRuleId = targetId;
+      filter = 'all';
+      requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  });
+
   const filteredGroups = $derived(
     filter === 'all' ? ruleGroups : ruleGroups.filter((g) => g.rule.kind === filter),
   );
+
+  function jumpToRule(ruleId: string): void {
+    highlightedRuleId = ruleId;
+    document.getElementById(ruleId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   function toggleExample(id: string): void {
     revealedExamples = {
@@ -40,16 +57,28 @@
       [id]: !revealedExamples[id],
     };
   }
+
+  function toggleAllRuleExamples(examples: readonly TagBoardItem[], show: boolean): void {
+    const next = { ...revealedExamples };
+    for (const ex of examples) {
+      next[ex.id] = show;
+    }
+    revealedExamples = next;
+  }
+
+  function areAllExamplesShown(examples: readonly TagBoardItem[]): boolean {
+    return examples.length > 0 && examples.every((ex) => Boolean(revealedExamples[ex.id]));
+  }
 </script>
 
-<div class="space-y-5">
+<div class="space-y-4">
   <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <div>
       <h2 class="text-xl font-bold text-[var(--mc-text-primary)]">
         Tag Questions: Rules &amp; Traps
       </h2>
       <p class="mt-0.5 text-sm text-[var(--mc-text-secondary)]">
-        Every rule includes real SSC Board Question examples and direct practice drills.
+        7 core rules and 3 SSC exam traps with real Board Question examples.
       </p>
     </div>
 
@@ -68,9 +97,35 @@
       <AppSkeleton lines={4} />
     </div>
   {:else}
+    <!-- Sticky Mobile-First Quick Jump Bar -->
+    <div
+      class="sticky top-14 z-20 -mx-4 border-y border-[var(--mc-border-subtle)] bg-[var(--mc-surface-canvas)]/95 px-4 py-2 backdrop-blur-sm md:mx-0 md:rounded-[var(--mc-radius-md)] md:border"
+    >
+      <div class="flex snap-x gap-1.5 overflow-x-auto">
+        {#each filteredGroups as { rule } (rule.id)}
+          <button
+            type="button"
+            onclick={() => jumpToRule(rule.id)}
+            class={`min-h-8 shrink-0 snap-start cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+              highlightedRuleId === rule.id
+                ? 'bg-[var(--mc-accent-primary)] text-white'
+                : 'bg-[var(--mc-surface-card)] text-[var(--mc-text-secondary)] ring-1 ring-[var(--mc-border-subtle)] hover:text-[var(--mc-text-primary)]'
+            }`}
+          >
+            {rule.kind === 'trap' ? `Trap ${rule.number}` : `Rule ${rule.number}`}
+          </button>
+        {/each}
+      </div>
+    </div>
+
     <div class="space-y-5">
       {#each filteredGroups as { rule, examples } (rule.id)}
-        <AppCard id={rule.id}>
+        <AppCard
+          id={rule.id}
+          class={`scroll-mt-28 transition-shadow ${
+            highlightedRuleId === rule.id ? 'ring-2 ring-[var(--mc-accent-primary)]' : ''
+          }`}
+        >
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <AppBadge tone={rule.kind === 'trap' ? 'warning' : 'accent'}>
@@ -128,7 +183,7 @@
 
           {#if rule.banglaNote}
             <div
-              class="mt-3 flex items-start gap-2 rounded-[var(--mc-radius-md)] bg-[var(--mc-warning-bg)] px-3.5 py-2.5 text-sm text-[var(--mc-warning-text)]"
+              class="mt-3 flex items-start gap-2 rounded-[var(--mc-radius-md)] bg-[var(--mc-warning-bg)] px-3.5 py-2.5 text-sm leading-relaxed text-[var(--mc-warning-text)]"
             >
               <Lightbulb class="mt-0.5 h-4 w-4 shrink-0" />
               <span>{rule.banglaNote}</span>
@@ -137,8 +192,18 @@
 
           {#if examples.length > 0}
             <div class="mt-4 border-t border-[var(--mc-border-subtle)] pt-3.5">
-              <div class="text-xs font-bold tracking-wide text-[var(--mc-text-muted)] uppercase">
-                Examples from SSC Board Questions (Tap to reveal)
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-bold tracking-wide text-[var(--mc-text-muted)] uppercase">
+                  Examples from SSC Board Questions ({examples.length})
+                </div>
+                <button
+                  type="button"
+                  onclick={() => toggleAllRuleExamples(examples, !areAllExamplesShown(examples))}
+                  class="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[var(--mc-accent-primary)] hover:underline"
+                >
+                  <Eye class="h-3.5 w-3.5" />
+                  {areAllExamplesShown(examples) ? 'Hide All' : 'Reveal All'}
+                </button>
               </div>
               <div class="mt-2.5 space-y-2">
                 {#each examples as ex (ex.id)}
@@ -147,7 +212,7 @@
                     onclick={() => toggleExample(ex.id)}
                     class="flex w-full cursor-pointer flex-col items-start justify-between gap-2 rounded-[var(--mc-radius-md)] border border-[var(--mc-border-subtle)] bg-[var(--mc-surface-elevated)]/60 px-3.5 py-2.5 text-left transition-colors hover:bg-[var(--mc-surface-elevated)] sm:flex-row sm:items-center"
                   >
-                    <div class="text-sm text-[var(--mc-text-primary)]">
+                    <div class="text-sm leading-relaxed text-[var(--mc-text-primary)]">
                       <span class="mr-2 font-semibold text-[var(--mc-accent-primary)]">
                         [{ex.board}
                         {ex.year}]

@@ -1,5 +1,6 @@
 <script lang="ts">
   import {
+    AlertTriangle,
     ArrowRight,
     Bookmark,
     BookOpen,
@@ -12,9 +13,11 @@
   import AppCard from '@components/ui/AppCard.svelte';
   import { router } from '@lib/router/router.svelte';
   import { progress } from '@lib/state/progress.svelte';
+
+  const masteryPercent = $derived(Math.round((progress.masteredRuleIds.length / 10) * 100));
 </script>
 
-<div class="space-y-6">
+<div class="space-y-5">
   <AppCard
     padding="lg"
     class="border-[var(--mc-accent-soft)] bg-gradient-to-br from-[var(--mc-surface-card)] to-[var(--mc-surface-formula)]"
@@ -50,10 +53,14 @@
       </div>
       <div class="mt-1.5 text-2xl font-bold text-[var(--mc-text-primary)]">
         {progress.masteredRuleIds.length}<span
-          class="text-sm font-medium text-[var(--mc-text-muted)]"
+          class="text-sm font-medium text-[var(--mc-text-muted)]">/10</span
         >
-          /10
-        </span>
+      </div>
+      <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--mc-surface-elevated)]">
+        <div
+          class="h-full rounded-full bg-[var(--mc-accent-secondary)] transition-all duration-300"
+          style={`width: ${masteryPercent}%`}
+        ></div>
       </div>
     </AppCard>
 
@@ -88,6 +95,70 @@
     </AppCard>
   </section>
 
+  <!-- High-Yield Exam Traps Quick Access -->
+  <AppCard padding="sm">
+    <div
+      class="flex items-center gap-2 text-xs font-bold tracking-wide text-[var(--mc-text-muted)] uppercase"
+    >
+      <AlertTriangle class="h-4 w-4 text-[var(--mc-warning-text)]" />
+      Most Tested SSC Exam Traps
+    </div>
+    <div class="mt-2.5 flex flex-wrap gap-2">
+      <AppButton
+        variant="outline"
+        size="sm"
+        onclick={() => router.navigate('/rules', { rule: 'trap-1' })}
+      >
+        Trap 1: Special Subjects
+      </AppButton>
+      <AppButton
+        variant="outline"
+        size="sm"
+        onclick={() => router.navigate('/rules', { rule: 'trap-2' })}
+      >
+        Trap 2: V1 = V2 (let, put, cut)
+      </AppButton>
+      <AppButton
+        variant="outline"
+        size="sm"
+        onclick={() => router.navigate('/rules', { rule: 'trap-3' })}
+      >
+        Trap 3: I think / We hope
+      </AppButton>
+    </div>
+  </AppCard>
+
+  <!-- High-Yield Exam Traps Quick Access -->
+  <AppCard padding="sm">
+    <div class="flex items-center gap-2 text-xs font-bold tracking-wide text-[var(--mc-text-muted)] uppercase">
+      <AlertTriangle class="h-4 w-4 text-[var(--mc-warning-text)]" />
+      Most Tested SSC Exam Traps
+    </div>
+    <div class="mt-2.5 flex flex-wrap gap-2">
+      <AppButton
+        variant="outline"
+        size="sm"
+        onclick={() => router.navigate('/rules', { rule: 'trap-1' })}
+      >
+        Trap 1: Special Subjects
+      </AppButton>
+      <AppButton
+        variant="outline"
+        size="sm"
+        onclick={() => router.navigate('/rules', { rule: 'trap-2' })}
+      >
+        Trap 2: V1 = V2 (let, put, cut)
+      </AppButton>
+      <AppButton
+        variant="outline"
+        size="sm"
+        onclick={() => router.navigate('/rules', { rule: 'trap-3' })}
+      >
+        Trap 3: I think / We hope
+      </AppButton>
+    </div>
+  </AppCard>
+
   <section aria-label="Study Modules" class="grid gap-4 sm:grid-cols-3">
     <AppCard class="flex flex-col justify-between">
       <div>
@@ -113,7 +184,9 @@
     <AppCard class="flex flex-col justify-between">
       <div>
         <AppBadge tone="success">Step 2</AppBadge>
-        <h3 class="mt-3 text-base font-bold text-[var(--mc-text-primary)]">Targeted Exercises</h3>
+        <h3 class="mt-3 text-base font-bold text-[var(--mc-text-primary)]">
+          Targeted Exercises
+        </h3>
         <p class="mt-1.5 text-sm text-[var(--mc-text-secondary)]">
           Practice rule-by-rule or take a mixed drill with instant grading and explanations.
         </p>
